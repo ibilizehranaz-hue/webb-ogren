@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Webb'i Öğren — James Webb'i 3D derslerle keşfet</title>
+  <meta name="description" content="James Webb Uzay Teleskobu'nun nasıl çalıştığını tarayıcıda, 3D ve etkileşimli derslerle öğren." />
+  <meta name="theme-color" content="#05080F" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <!-- Yükleme ekranı -->
+  <div id="loader" class="loader">
+    <div class="loader-box">
+      <div class="loader-logo" data-logo></div>
+      <div class="loader-title">WEBB'İ ÖĞREN</div>
+      <div class="loader-bar"><i id="loader-fill"></i></div>
+      <div class="loader-text" id="loader-text">TELESKOP KURULUYOR</div>
+    </div>
+  </div>
+
+  <canvas id="stars" class="stars" aria-hidden="true"></canvas>
+  <div class="grid-bg" aria-hidden="true"></div>
+  <div class="decor" aria-hidden="true" id="decor"></div>
+
+  <div id="app" class="app">
+    <!-- Sol menü -->
+    <nav class="sidebar" id="sidebar" aria-label="Ana menü">
+      <button class="side-toggle" id="side-toggle" aria-label="Menüyü genişlet"></button>
+      <div class="side-items" id="side-items"></div>
+      <a class="side-credit" href="https://learn-arduino-red.vercel.app/" target="_blank" rel="noopener">
+        <span class="side-credit-v">İLHAM · LEARN ARDUINO<br /><b>DILUM SANJAYA</b></span>
+      </a>
+    </nav>
+
+    <!-- Üst: logo -->
+    <header class="brand frame" id="brand">
+      <div class="brand-logo" data-logo></div>
+      <div>
+        <div class="brand-title">WEBB'İ ÖĞREN</div>
+        <div class="brand-tag">KEŞFET <i>·</i> ANLA <i>·</i> GÖZLEMLE</div>
+      </div>
+    </header>
+
+    <!-- Üst sağ: ilerleme + saat -->
+    <div class="status frame" id="status">
+      <div class="status-progress">
+        <span class="status-icon" data-icon="book"></span>
+        <div>
+          <div class="status-label">TEMEL</div>
+          <div class="status-bar"><i id="progress-fill"></i></div>
+        </div>
+        <div class="status-count" id="progress-count">0/11</div>
+      </div>
+      <div class="status-clock">
+        <div id="clock-date">—</div>
+        <div id="clock-time">—</div>
+        <div class="status-met" id="clock-met" title="Fırlatmadan bu yana geçen süre (25 Aralık 2021, 12:20 UTC)">—</div>
+      </div>
+    </div>
+
+    <!-- 3D sahne -->
+    <main class="stage" id="stage">
+      <canvas id="scene" class="scene-canvas"></canvas>
+      <svg class="label-lines" id="label-lines"></svg>
+      <div class="labels" id="labels"></div>
+      <div class="monitor" id="monitor" hidden></div>
+      <div class="scene-tools frame" id="scene-tools"></div>
+      <div class="scene-help" id="scene-help" hidden></div>
+      <div class="toast" id="toast" hidden></div>
+    </main>
+
+    <!-- Mobilde görüntü penceresi buraya taşınır -->
+    <div class="monitor-slot" id="monitor-slot"></div>
+
+    <!-- Sağ panel -->
+    <aside class="panel" id="panel"></aside>
+
+    <!-- Alt şerit: dersler -->
+    <section class="strip" id="strip" aria-label="Dersler">
+      <div class="strip-title">DERSLER</div>
+      <button class="strip-arrow left" id="strip-left" aria-label="Sola kaydır"></button>
+      <div class="strip-track" id="strip-track"></div>
+      <button class="strip-arrow right" id="strip-right" aria-label="Sağa kaydır"></button>
+    </section>
+  </div>
+
+  <div class="tooltip" id="tooltip" role="tooltip" hidden></div>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
